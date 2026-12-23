@@ -253,7 +253,10 @@ sync();
 $("f").addEventListener("submit", e => {
   e.preventDefault();
   const name = $("nm").value.trim(), msg = $("ms").value.trim(), type = gt(), secret = type === "Surprise" && $("sv").value === "secret", gd = $("gd").value.trim();
-  if (!name) { $("er").textContent = "Please add your name."; return; }
+ if (!name && type !== "Christmas message" && type !== "Surprise") {
+  $("er").textContent = "Please add your name.";
+  return;
+}
   if (type === "Physical gift" && !gd) { $("er").textContent = "Please tell Lahlly what the gift is."; return; }
   if (!msg && !secret && type !== "Physical gift") { $("er").textContent = "Please write a message for Lahlly."; return; }
   $("er").textContent = "";
