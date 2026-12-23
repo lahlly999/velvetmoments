@@ -260,7 +260,8 @@ $("f").addEventListener("submit", e => {
   if (type === "Physical gift" && !gd) { $("er").textContent = "Please tell Lahlly what the gift is."; return; }
   if (!msg && !secret && type !== "Physical gift") { $("er").textContent = "Please write a message for Lahlly."; return; }
   $("er").textContent = "";
-  const L = ["🎁 " + type + " for Lahlly", "From: " + name];
+ const L = ["🎁 " + type + " for Lahlly"];
+L.push("From: " + (name || "Anonymous ❤️"));
   if (type === "Cash gift") { const am = $("am").value.trim(); if (am) L.push("Amount: GH₵" + am); }
   if (type === "Physical gift") { L.push("Gift: " + gd, "Delivery: " + $("gm").value); const w = $("gw").value.trim(); if (w) L.push("When: " + w); }
   if (type === "Christmas message") L.push("Card style: " + $("cs").selectedOptions[0].text);
